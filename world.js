@@ -5,7 +5,7 @@ function createWorld(r, scene, still) {
   const raw = h => { const n = parseInt(h.slice(1), 16); return new T.Vector3(n >> 16, n >> 8 & 255, n & 255).multiplyScalar(1 / 255); };
   /* 备画：分段绘制，画完送进显卡并释放画布 */
   const jobs = {};
-  function* build(id) { const A = sheet(S); yield* SCENES[id](A); const tx = k => { const t = new T.CanvasTexture(k); t.anisotropy = 4; t.minFilter = T.LinearMipmapLinearFilter; return t; }, a = { c: tx(A.col), m: tx(A.map) }; yield; r.initTexture(a.c); yield; r.initTexture(a.m); A.col.width = A.map.width = 1; art[id] = a; }
+  function* build(id) { const A = sheet(small ? S : LOOKS[id].res || S); yield* SCENES[id](A); const tx = k => { const t = new T.CanvasTexture(k); t.anisotropy = 4; t.minFilter = T.LinearMipmapLinearFilter; return t; }, a = { c: tx(A.col), m: tx(A.map) }; yield; r.initTexture(a.c); yield; r.initTexture(a.m); A.col.width = A.map.width = 1; art[id] = a; }
   function ensure(id) { if (art[id]) return; const g = jobs[id] ||= build(id); while (!g.next().done); }
   function work(ms, first) { const t = performance.now(), L = [...first, ...WORLD_IDS]; for (const id of L) { if (art[id] || !id) continue; const g = jobs[id] ||= build(id); while (!g.next().done) if (performance.now() - t > ms) return true; if (performance.now() - t > ms) return true; } return false; }
 
