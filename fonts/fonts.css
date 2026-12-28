@@ -1,0 +1,7 @@
+/* Noto Serif SC、Noto Sans SC、Bodoni Moda：SIL Open Font License 1.1，只含本页用到的字 */
+@font-face{font-family:"Noto Serif SC";font-style:normal;font-weight:200;font-display:swap;src:url("serif-200.woff2") format("woff2")}
+@font-face{font-family:"Noto Serif SC";font-style:normal;font-weight:300;font-display:swap;src:url("serif-300.woff2") format("woff2")}
+@font-face{font-family:"Noto Serif SC";font-style:normal;font-weight:400;font-display:swap;src:url("serif-400.woff2") format("woff2")}
+@font-face{font-family:"Noto Sans SC";font-style:normal;font-weight:300;font-display:swap;src:url("sans-300.woff2") format("woff2")}
+@font-face{font-family:"Noto Sans SC";font-style:normal;font-weight:400;font-display:swap;src:url("sans-400.woff2") format("woff2")}
+@font-face{font-family:"Bodoni Moda";font-style:italic;font-weight:400;font-display:swap;src:url("bodoni-400.woff2") format("woff2")}

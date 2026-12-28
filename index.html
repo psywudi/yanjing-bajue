@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>燕京八绝</title>
+<meta name="claude:search" content="燕京八绝的介绍网页：景泰蓝、玉雕、牙雕、雕漆、金漆镶嵌、花丝镶嵌、宫毯、京绣。八件 3D 器物依次放上同一座展台，每门手艺用自己的工艺在背景里长出一幅场景，换屏时也用这门手艺转场；可拖动旋转、划过切换釉色等款式，划过工序能看场景做到哪一步；末尾的 3D 展台可载入 GLB 模型。非遗、传统工艺、数字展览、设计作业。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 固定的展厅。滚动只决定台上放哪一件，展台和文字版位都不移动 -->
+<canvas id="gl" aria-hidden="true"></canvas>
+<p id="load" role="status">正在布展</p>
+
+<header id="bar">
+  <a class="logo" href="#top">燕京八绝</a>
+  <nav id="index" aria-label="八门手艺"></nav>
+  <a class="go" href="#zhantai">3D 展台</a>
+</header>
+
+<nav id="labels" aria-label="选一件器物"></nav>
+
+<main>
+  <section id="top" class="hero"><div class="in">
+    <div class="title">
+      <h1>燕京八绝</h1>
+      <p>各地的好手艺进了京城，为宫廷做器物。<br>到清代，它们长成同一种气派，后人称作京作。</p>
+    </div>
+    <a class="cue" href="#lan">入展</a>
+  </div></section>
+
+  <div id="chapters"></div>
+
+  <section id="zhantai" class="viewer"><div class="in">
+    <div class="title"><h2 class="mixed">3D 展台</h2><p id="vname"></p></div>
+    <div class="frame"><i></i><i></i><i></i><i></i></div>
+    <div class="side l"><h3>展品</h3><div class="opts" id="vtabs"></div></div>
+    <div class="side r"><h3>观看</h3>
+      <div class="opts row" id="mode"><button type="button" aria-pressed="true">材质</button><button type="button" aria-pressed="false">白模</button></div>
+      <label for="zoom">大小<input id="zoom" type="range" min="70" max="150" value="100"></label>
+      <label for="light">光线<input id="light" type="range" min="-60" max="110" value="0"></label>
+      <div class="opts"><button type="button" id="spin" aria-pressed="true">自动旋转</button></div>
+    </div>
+    <div class="foot"><p id="vmsg" role="status"></p>
+      <p class="acts"><label class="file" for="glb">载入 GLB 模型<input id="glb" type="file" accept=".glb,model/gltf-binary"></label><button type="button" id="restore" hidden>换回原来的模型</button></p></div>
+  </div></section>
+
+  <section id="end" class="end"><div class="in">
+    <div class="title"><h2>八件齐观</h2></div>
+    <div class="foot">
+      <p>器物为数字示意造型，并非馆藏复原。馆藏名称据中国国家博物馆藏品页，<br>名录年份据中国非物质文化遗产网。</p>
+      <p class="acts"><a href="https://www.chnmuseum.cn/zp/">国家博物馆藏品</a><a href="https://www.ihchina.cn/project_details/10188.html">燕京八绝专题</a><a href="#top">回到开头</a></p>
+    </div>
+  </div></section>
+</main>
+
+<script src="data.js"></script>
+<script src="lib/three.min.js"></script>
+<script src="lib/GLTFLoader.js"></script>
+<script src="art.js"></script>
+<script src="models.js"></script>
+<script src="scenes.js"></script>
+<script src="world.js"></script>
+<script src="stage.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
